@@ -4,6 +4,8 @@
 
 **Twin prime follow-up.** [Long arithmetic progressions](TWIN_LONG.md) changes the cutoffs for shift 2 and gives a proposed reduction to signed sums with growing coefficients and a power-length interval before sieving. The required lower bound is still open.
 
+**Follow-up for both problems.** [The symmetric split](SYMMETRIC_PAIRS.md) expands both sides, handles a range around the square root by a trilinear estimate, and computes the scale of the remaining signed average. Section 7 states the missing one-sided bound. [Finite checks](check_symmetric.py) test the identities separately for twins and Goldbach.
+
 ## 1. Statement
 
 Let $X$ tend to infinity through even integers and put $I=(X/3,2X/3]$. For $h=2$ use $p(m)=m-2$, and for $h=X$ use $p(m)=X-m$. Let $b(m)=\log p(m)$ when $p(m)$ is prime and 0 otherwise. All logarithms are natural. Take
