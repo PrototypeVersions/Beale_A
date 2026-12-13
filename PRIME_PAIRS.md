@@ -16,6 +16,8 @@
 
 **Large prime factor.** [Two shifted-prime tests](LARGE_FACTOR.md) isolate products of two or three primes and an average over growing multipliers. The note explains why the same subtraction stalls for semiprimes alone. [Directed checks](check_large_factor.py) cover the constants and finite identity. Both sufficient bounds remain open.
 
+**Spectral estimate for twins.** [A larger cancellation region](SPECTRAL.md) applies Pascadi’s preprint to the symmetric split. The remaining signed bound is open. [Exact checks](check_spectral.py) verify the exponent calculations.
+
 ## 1. Statement
 
 Let $X$ tend to infinity through even integers and put $I=(X/3,2X/3]$. For $h=2$ use $p(m)=m-2$, and for $h=X$ use $p(m)=X-m$. Let $b(m)=\log p(m)$ when $p(m)$ is prime and 0 otherwise. All logarithms are natural. Take
