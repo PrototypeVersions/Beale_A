@@ -22,6 +22,8 @@
 
 **Both divisors.** [Paired factor selection](PAIRED.md) removes additional terms beyond the uniform region by counting prime factors on either side. [Integer checks](check_paired.py) certify the numerical lower bound. The remaining signed estimate is open.
 
+**Grouped factors.** [A further disjoint selection](GROUPED.md) uses two smaller primes and complementary factors. [Integer checks](check_grouped.py) cover the overlap calculation and weight bounds. The signed lower bound remains open.
+
 ## 1. Statement
 
 Let $X$ tend to infinity through even integers and put $I=(X/3,2X/3]$. For $h=2$ use $p(m)=m-2$, and for $h=X$ use $p(m)=X-m$. Let $b(m)=\log p(m)$ when $p(m)$ is prime and 0 otherwise. All logarithms are natural. Take
