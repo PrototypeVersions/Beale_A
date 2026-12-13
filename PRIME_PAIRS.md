@@ -8,6 +8,8 @@
 
 **Composite counts.** [Composite correlations](COMPOSITE_BANDS.md) gives a separate sieve argument and four sufficient inequalities. Two count only composites. The constants have [directed numerical checks](check_composite_bands.py). The sufficient bounds remain open and the analytic argument needs independent review.
 
+**Fixed gap of two.** [A sharper composite criterion](FIXED_GAP.md) uses the fixed residue to narrow the interval allowed by zero prime mass. At the same cutoff the proposed lower bound for composite pairs is now 91.32% of the reference value, and 92.3% would suffice. [The parity test](PARITY_TEST.md) gives a model inside the interval with no prime pairs even though the ordinary Liouville correlation cancels. It relaxes the exact gap. [Numerical and finite checks](check_fixed_gap.py) accompany both notes. The analytic arguments still need independent review.
+
 ## 1. Statement
 
 Let $X$ tend to infinity through even integers and put $I=(X/3,2X/3]$. For $h=2$ use $p(m)=m-2$, and for $h=X$ use $p(m)=X-m$. Let $b(m)=\log p(m)$ when $p(m)$ is prime and 0 otherwise. All logarithms are natural. Take
