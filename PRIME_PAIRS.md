@@ -18,6 +18,8 @@
 
 **Spectral estimate for twins.** [A larger cancellation region](SPECTRAL.md) applies Pascadi’s preprint to the symmetric split. The remaining signed bound is open. [Exact checks](check_spectral.py) verify the exponent calculations.
 
+**Möbius coefficients.** [The determinant-two calculation](MOBIUS.md) uses the factorization of the larger divisor coefficient to go beyond the previous spectral range. [Exact checks](check_mobius.py) test the algebra. The complementary lower bound remains open.
+
 ## 1. Statement
 
 Let $X$ tend to infinity through even integers and put $I=(X/3,2X/3]$. For $h=2$ use $p(m)=m-2$, and for $h=X$ use $p(m)=X-m$. Let $b(m)=\log p(m)$ when $p(m)$ is prime and 0 otherwise. All logarithms are natural. Take
