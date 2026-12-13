@@ -85,6 +85,23 @@ for(const parity of [0,1]) {
     assert(Math.abs(d)===Math.abs(e),"288 twists");
 }
 
+// For the small singleton exponents use actual congruences, including q=p.
+// A multiplicative value may occur, so include it even at q=p.
+for(const p of [19,23,29,31,37]) {
+  let candidates=initial.flatMap((ds,i)=>ds.map(d=>[i,d]));
+  const ns=[];
+  for(const q of [5,7,11,13,17,19]) {
+    const possibleT=[...T[q],chi(-3,q)*(q+1)];
+    candidates=candidates.filter(([i,d])=>possibleT.some(t=>
+      (t-chi(d,q)*table[q][i])%p===0));
+    ns.push(candidates.length);
+  }
+  same(ns,sizes,"congruence counts at "+p);
+  same(candidates,pairs,"final pairs at "+p);
+}
+for(const z of [2,17,65,113]) assert(!Number.isInteger(Math.sqrt(z)),"PSS absolute z");
+console.log("Small-prime extensions checked.");
+
 // All subsets of the reduced residues modulo 24.
 const units=[1,5,7,11,13,17,19,23];
 const two=r=>[1,7].includes(r%8)?1:-1;
