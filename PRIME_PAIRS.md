@@ -2,6 +2,8 @@
 
 **Result and limitation.** A small-divisor calculation gives the full predicted main term in a weighted count for either problem. The entire remaining term is a signed sum over composite integers with no small prime factors. The lower bound needed for that sum remains open. This is a reduction, with no claim of priority.
 
+**Twin prime follow-up.** [Long arithmetic progressions](TWIN_LONG.md) changes the cutoffs for shift 2 and gives a proposed reduction to signed sums with growing coefficients and a power-length interval before sieving. The required lower bound is still open.
+
 ## 1. Statement
 
 Let $X$ tend to infinity through even integers and put $I=(X/3,2X/3]$. For $h=2$ use $p(m)=m-2$, and for $h=X$ use $p(m)=X-m$. Let $b(m)=\log p(m)$ when $p(m)$ is prime and 0 otherwise. All logarithms are natural. Take
