@@ -17,7 +17,7 @@ The key is a rational point of order two on the Frey curve. It comes from factor
 This result has the cube on the right. The [second proof](RESIDUES.md) addresses all three placements of the powers and proves two further restrictions.
 
 * For exponents $3,4,n$, at most $O(X/\sqrt{\log X})$ integers $n\le X$ survive the simultaneous test. The excluded set has natural density one among integers. Every prime passes the residue test alone.
-* For $p>37$ prime with $p\equiv7\bmod12$, the proof excludes **every placement** of $3,4,n$ for every multiple $n$ of $2p$. For example this excludes $n=86$ and $158$. The proof uses the square factorization with the opposite sign and a calculation at 7.
+* For **every prime** $p\equiv7\bmod12$, the proof excludes **every placement** of $3,4,n$ for every multiple $n$ of $2p$. For example this excludes $n=14,38,62,86$ and $158$. The proof uses the square factorization with the opposite sign and a calculation at 7. A separate integrality theorem and the classification for seventh powers remove the large-prime cutoff.
 
 Both statements allow the exponents 3 and 4 to be replaced by arbitrary positive multiples of themselves.
 
