@@ -133,8 +133,38 @@ for(const x of [1,2]) for(const y of [1,2]) {
   }
   assert(G.size===24&&G.has("0,2,1,0"),"SL2 over F3");
 }
-for(const [D,c] of [[288,9],[12,6]])
+for(const [D,c] of [[96,7],[72,7],[12,6]])
   assert(Math.log(6*D)+5/8+5/(4*D)<c,"height constant");
+
+// Check the quotient used to lower the degree in the R3 estimate.
+// Identify a partition into two pairs by the partner of 0.
+function perms(xs) {
+  return xs.length ? xs.flatMap(i=>perms(xs.filter(j=>j!==i)).map(a=>[i,...a])) : [[]];
+}
+function sign(s) {
+  let t=1;
+  for(let i=0;i<s.length;i++)for(let j=i+1;j<s.length;j++)if(s[i]>s[j])t=-t;
+  return t;
+}
+function onPartitions(s) {
+  return [1,2,3].map(i=>{
+    const j=s.indexOf(0);
+    if(j===0)return s[i];
+    if(j===i)return s[0];
+    return s[6-j-i];
+  });
+}
+let lifts=0;
+for(const s of perms(seq(4))) {
+  const t=onPartitions(s);
+  assert(sign(s)===sign(t),"sign descends to S3");
+  if(t.every((v,i)=>v!==i+1)) {
+    assert(s.filter((v,i)=>v===i).length===1&&sign(s)===1,"3-cycle lift");
+    lifts++;
+  }
+}
+assert(lifts===8,"all 8 lifts of the two 3-cycles");
+console.log("Auxiliary projective group and degree constants checked.");
 
 // Exact small tests of the Mobius split. This does not test an asymptotic theorem.
 function prime(n) {
