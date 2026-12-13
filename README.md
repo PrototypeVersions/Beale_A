@@ -40,7 +40,7 @@ It follows that $H<K_{1/10}^{12}$. Each exponent is at most $\log_2 H$. This giv
 
 ## The other routes
 
-For the latest twin-prime calculation start with [grouped factors](GROUPED.md), [paired factor selection](PAIRED.md) and [the Möbius split](MOBIUS.md). Earlier approaches include [the spectral estimate](SPECTRAL.md) and [the large-factor test](LARGE_FACTOR.md). [Prime pairs](PRIME_PAIRS.md) indexes the earlier reductions and obstruction tests.
+For the latest twin-prime calculation see [the reflected divisor sum](REFLECTION.md). For the earlier cancellation regions see [grouped factors](GROUPED.md), [paired factor selection](PAIRED.md) and [the Möbius split](MOBIUS.md). Earlier approaches include [the spectral estimate](SPECTRAL.md) and [the large-factor test](LARGE_FACTOR.md). [Prime pairs](PRIME_PAIRS.md) indexes the earlier reductions and obstruction tests.
 
 | File | Proven or conditional content | Still needed |
 |---|---|---|
