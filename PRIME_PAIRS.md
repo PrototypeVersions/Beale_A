@@ -10,6 +10,10 @@
 
 **Fixed gap of two.** [A sharper composite criterion](FIXED_GAP.md) uses the fixed residue to narrow the interval allowed by zero prime mass. At the same cutoff the proposed lower bound for composite pairs is now 91.32% of the reference value, and 92.3% would suffice. [The parity test](PARITY_TEST.md) gives a model inside the interval with no prime pairs even though the ordinary Liouville correlation cancels. It relaxes the exact gap. [Numerical and finite checks](check_fixed_gap.py) accompany both notes. The analytic arguments still need independent review.
 
+**Tests using the exact shift.** [Weighted primes and Dirichlet zeros](EXACT_SHIFT.md) constructs a sequence on the actual primes with no two positive weights at distance two. Its Euler products preserve the corresponding twisted zero sets on the right half-plane. The multiplicities change and the original functional equation fails. [Finite checks](check_exact_shift.py) test the construction.
+
+**Limits of subtracting long prime pairs.** [A bound for the sieve score](GAP_OBSTRUCTION.md) studies a proposed extension of Allahyar and Yianni's criterion. Within the specified class of profiles and costs, it cannot yield a target at most 28 for any admissible tuple, or at most 30 for their 39 offsets. This leaves the paper's conditional bound of 180 untouched. The [certificate checker](check_gap_obstruction.py) verifies the graph inequalities and can read the authors' archived price table. Both new arguments require independent review.
+
 ## 1. Statement
 
 Let $X$ tend to infinity through even integers and put $I=(X/3,2X/3]$. For $h=2$ use $p(m)=m-2$, and for $h=X$ use $p(m)=X-m$. Let $b(m)=\log p(m)$ when $p(m)$ is prime and 0 otherwise. All logarithms are natural. Take
