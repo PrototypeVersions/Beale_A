@@ -21,13 +21,13 @@ Moving terms and using the sign of the cube covers all placements of powers with
 
 Only $O(X/\sqrt{\log X})$ integers $n\le X$ pass. The test alone passes every prime exponent. No form of abc is assumed.
 
-**Theorem 2.** If $n$ is even and has a prime factor greater than 37, only the first and last rows remain. In particular there is no primitive solution for any multiple of $2p$ with prime $p>37$ and $p\equiv7\pmod{12}$. This includes $n=86$ and $158$ and works for every placement of the powers.
+**Theorem 2.** If $n$ is even, only the first and last rows are needed to cover all possible residue sets. In particular there is no primitive solution for any multiple of $2p$ with prime $p$ and $p\equiv7\pmod{12}$. This includes $n=14,38,62,86$ and $158$ and works for every placement of the powers.
 
 These are proposed deductions from published modular results and the finite calculations in [verify.mjs](verify.mjs). Earlier [single-prime computations](https://github.com/PrototypeVersions/abc_BealeChat2/blob/main/DISTINCT_EXPONENT_CM.md) suggested the local tests. The point here is that the reference curve, relevant twist characters and local rows can be held fixed across different prime divisors of the same exponent.
 
 ## 1. Why the curve and the parity of its twist are fixed
 
-For Theorem 1 there is nothing to show when $|P|\le 1$. In what follows assume either $|P|\ge 2$ or $\max P>37$. For each $p\in P$ take
+For Theorem 1 there is nothing to show when $|P|\le 1$. In what follows assume either $|P|\ge 2$ or $\max P\ge19$. For each $p\in P$ take
 
 $$
 a=v^2,\quad b=u,\quad c=\operatorname{sgn}(W) w^{n/p}.
@@ -77,7 +77,7 @@ Abbreviate 864a1, 864b1, 864c1 by A, B, C, respectively. Start with all eight tw
 | 17 | 0 | 0 | −6 | −8 | 4 | −2 | −6 | 14 |
 | 19 | −7 | 2 | −4 | 0 | −6 | 3 | −5 | 13 |
 
-For each prime in the table, loop over all $0\le u,v<q$ with $u^3+v^4\ne0\bmod q$. Form the set of traces $-\sum_x\chi_q(x^3+3ux-2v^2)$ and adjoin $\chi_q(-3)(q+1)$. Keep a pair if its twisted reference trace lies in this set. This is exact since $q+1+2\sqrt q<29<M$. The last column counts survivors after each successive test. The final possibilities are
+For each prime in the table, loop over all $0\le u,v<q$ with $u^3+v^4\ne0\bmod q$. Form the set of traces $-\sum_x\chi_q(x^3+3ux-2v^2)$ and adjoin $\chi_q(-3)(q+1)$. Keep a pair if its twisted reference trace lies in this set. This is exact if $M\ge29$ since $q+1+2\sqrt q<29$. For $M=19,23$ instead keep the pair if some member of the set is congruent to the target modulo $M$, using (1) even at $q=p$. The verifier checks that this gives the same successive counts and the same final pairs. It also repeats this congruence test for 29, 31 and 37. The last column counts survivors after each successive test. The final possibilities are
 
 $$
 (27\mathrm{a}1,-2\text{ or }6),\quad (288\mathrm{a}1,\text{any}),\quad
@@ -128,9 +128,9 @@ For example $73\cdot79=5767$ has residues 1 and 7. Every multiple is excluded. T
 
 ## 6. Even exponents and the other sign
 
-Suppose $n$ is even with a prime divisor $p>37$. The case $W<0$ would give $v^4+w^n=(-u)^3$, excluded by [the even-power theorem](EVEN_POWER.md). Write $W=t^2$ with $t=w^{n/2}$. By Section 3, $t$ is odd.
+Suppose $n$ is even. To prove the two-row assertion when $P$ is empty or a singleton below 19, note that $11,13,17$ all belong to the union of the first and fourth rows. In the remaining cases Sections 1–4 apply. The case $W<0$ would give $v^4+w^n=(-u)^3$, excluded by [the even-power theorem](EVEN_POWER.md). Write $W=t^2$ with $t=w^{n/2}$. By Section 3, $t$ is odd.
 
-First, $F$ has no rational point of order two. Indeed, for 27a1, A, B and C the odd trace at 5 or 7 excludes such a point by exact trace matching. For 288a1, a rational point of order two would yield a cyclic isogeny. The invariant $j(F)=1728u^3/W$ is nonintegral since $w>1$ is coprime to $6u$. Thus $F$ has no CM, and [Lemos, Theorem 1.3](https://doi.org/10.1007/s00209-018-2189-8) would give a surjective mod $p$ image, incompatible with the CM reference.
+First, $F$ has no rational point of order two. Indeed, for 27a1, A, B and C the odd trace at 5 or 7 excludes such a point by exact trace matching. For 288a1, a rational point of order two would yield a cyclic isogeny. The invariant $j(F)=1728u^3/W$ is nonintegral since $w>1$ is coprime to $6u$. For 288a1 choose any $p\in P$. The CM restrictions in Section 4 imply $p\equiv3\bmod4$, so $p$ is inert in $\mathbb Q(i)$. The image on the CM reference, also after twisting, lies in the normalizer of a **nonsplit** Cartan. Indeed multiplication by $i$ generates the field $\mathbb F_{p^2}$ in the endomorphism algebra of the two-dimensional space, and Galois normalizes it. By [Lemos, Proposition 48](https://wrap.warwick.ac.uk/id/eprint/94788/1/WRAP_Theses_Lemos_2017.pdf), a curve with a rational 2-isogeny and this image condition at $p\notin\{2,3,5,7,13\}$ must have integral $j$. Here $p\ge11$ and $p\ne13$, giving the contradiction. This integrality result avoids the restriction $p>37$ in the full surjectivity theorem.
 
 Factor
 
@@ -144,6 +144,8 @@ Finally the two displayed factors now have gcd 2. One has 2-adic valuation exact
 
 The prime 7 is good, so $7\nmid t$. Reducing the factorization modulo 7, the two values lie respectively in $\{0,\pm2\}$ and $\{0,\pm4\}$. At least one is nonzero, and neither set contains a nonzero cube modulo 7. If $x$ were a root of $x^3+3ux-2v^2$ in this field, take roots $R,S$ of $Z^2-xZ-u=0$ in its algebraic closure. Then $R^3+S^3=2v^2$ and $R^3S^3=-u^3$. Hence their cubes are $v^2\pm t$, distinct and in the ground field. Frobenius cannot interchange $R,S$ since their cubes are distinct. Both roots therefore belong to the ground field, which contradicts the noncube just found.
 
-Thus $F$ has no point of order two modulo 7, giving odd trace there. This excludes 288a1, whose trace is zero. Only the first and fourth rows of Theorem 1 remain. Neither contains 7 or 19 modulo 24. This proves Theorem 2. $\square$
+Thus $F$ has no point of order two modulo 7, giving odd trace there. This excludes 288a1, whose trace is zero. Only the first and fourth rows of Theorem 1 remain. Neither contains 7 or 19 modulo 24. This excludes divisibility of $n$ by $2p$ for any prime $p\ge11$ with $p\equiv7\bmod12$.
+
+The single prime in that progression below 11 is 7. If $14\mid n$, the triple $(v^2,u,\operatorname{sgn}(W)w^{n/7})$ would be a primitive solution of $x^2+y^3=z^7$ with $|z|$ a square greater than one. In [Poonen, Schaefer and Stoll, Theorem 1.1](https://math.mit.edu/~poonen/papers/pss.pdf), the only absolute values of $z$ greater than one are $2,17,65,113$. None is square. This completes Theorem 2. $\square$
 
 The positive-square argument also applies whenever $W$ is a positive square and a prime divisor of $n$ exceeds 37, without requiring $n$ even.
