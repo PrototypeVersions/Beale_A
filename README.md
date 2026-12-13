@@ -40,6 +40,8 @@ It follows that $H<K_{1/10}^{12}$. Each exponent is at most $\log_2 H$. This giv
 
 ## The other routes
 
+For the latest twin-prime calculations start with [the large-factor test](LARGE_FACTOR.md). [Prime pairs](PRIME_PAIRS.md) indexes the earlier reductions and obstruction tests.
+
 | File | Proven or conditional content | Still needed |
 |---|---|---|
 | [Height bounds](HEIGHT.md) | Under RH for all Dedekind zeta functions, two lower bounds on the radical of the third base in the $(3,4,n)$ family. | An effective, sufficiently sharp upper bound and treatment of the remaining cases. |

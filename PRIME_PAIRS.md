@@ -14,6 +14,8 @@
 
 **Limits of subtracting long prime pairs.** [A bound for the sieve score](GAP_OBSTRUCTION.md) studies a proposed extension of Allahyar and Yianni's criterion. Within the specified class of profiles and costs, it cannot yield a target at most 28 for any admissible tuple, or at most 30 for their 39 offsets. This leaves the paper's conditional bound of 180 untouched. The [certificate checker](check_gap_obstruction.py) verifies the graph inequalities and can read the authors' archived price table. Both new arguments require independent review.
 
+**Large prime factor.** [Two shifted-prime tests](LARGE_FACTOR.md) isolate products of two or three primes and an average over growing multipliers. The note explains why the same subtraction stalls for semiprimes alone. [Directed checks](check_large_factor.py) cover the constants and finite identity. Both sufficient bounds remain open.
+
 ## 1. Statement
 
 Let $X$ tend to infinity through even integers and put $I=(X/3,2X/3]$. For $h=2$ use $p(m)=m-2$, and for $h=X$ use $p(m)=X-m$. Let $b(m)=\log p(m)$ when $p(m)$ is prime and 0 otherwise. All logarithms are natural. Take
