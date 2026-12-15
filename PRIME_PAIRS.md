@@ -26,6 +26,8 @@
 
 **Reflected divisor sum.** [An even-factor composite correlation](REFLECTION.md) uses a different weight with exact cancellation on odd-factor squarefree composites. [Exact checks](check_reflection.py) test the formulas. The required positive lower bound is open.
 
+**Fixed factor counts.** [Removing the lower cutoff at fixed counts](FIXED_COUNTS.md) combines the two unrefereed papers and gives a conditional tail budget. The strict deficit in the shifted sum remains open. [Checker](check_fixed_counts.py).
+
 ## 1. Statement
 
 Let $X$ tend to infinity through even integers and put $I=(X/3,2X/3]$. For $h=2$ use $p(m)=m-2$, and for $h=X$ use $p(m)=X-m$. Let $b(m)=\log p(m)$ when $p(m)$ is prime and 0 otherwise. All logarithms are natural. Take
